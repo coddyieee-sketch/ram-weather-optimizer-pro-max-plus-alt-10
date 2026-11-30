@@ -7,47 +7,42 @@
 The ram-weather-optimizer-pro-max-plus-alt-10 project aims to optimize Windows 11's built-in Weather app RAM usage by providing real-time metrics and interactive dashboards. This project utilizes a FastAPI backend and a React frontend with Vite and Tailwind CSS.
 
 ## Feature Breakdown
-* Real-time RAM usage metrics for Windows 11 Weather app
+* Real-time metrics for Weather app RAM usage
 * Interactive dashboards for data visualization
-* FastAPI backend for API endpoint management
-* React frontend with Vite and Tailwind CSS for UI/UX
+* FastAPI backend for handling API requests
+* React frontend with Vite and Tailwind CSS for a modern UI
 
 ## API Contract Summary
 The following API endpoints are available:
-* `POST /data`: Submit RAM usage data
-* `GET /data`: Retrieve RAM usage data
-* `POST /reset`: Reset in-memory data store
+* `POST /data`: Submit data to the backend
+* `GET /data`: Retrieve data from the backend
+* `POST /reset`: Reset the in-memory data store
 
 ## End-to-End System Architecture Flow Diagram
 ```mermaid
 graph LR
-    A[User] -->|Interact with Weather app| B[Windows 11 Weather app]
-    B -->|Generate RAM usage data| C[RAM usage data]
-    C -->|Submit data to API| D[FastAPI Backend]
-    D -->|Process data and update in-memory store| E[In-memory data store]
-    E -->|Retrieve data| F[React Frontend]
-    F -->|Visualize data| G[Interactive dashboards]
-    G -->|Display real-time metrics| A
-    D -->|Reset data store| E
+    A[User] -->|Interacts with| B[React Frontend]
+    B -->|Sends request to| C[FastAPI Backend]
+    C -->|Processes request| D[In-Memory Data Store]
+    D -->|Returns data to| C
+    C -->|Returns data to| B
+    B -->|Renders data to| A
+    C -->|CORS allows| E[Local Communication]
+    E -->|Enables| A
 ```
 
-## Running the Project
+## Step-by-Step Commands
 ### Backend
-1. Install required packages: `pip install -r requirements.txt`
+1. Install packages: `pip install -r requirements.txt`
 2. Start the backend: `uvicorn backend.app:app --reload --port 8000`
 
 ### Frontend
 1. Navigate to the frontend directory: `cd frontend`
-2. Install required packages: `npm install`
+2. Install packages: `npm install`
 3. Start the frontend: `npm run dev`
 
-### CORS
-CORS (Cross-Origin Resource Sharing) allows the React frontend to communicate with the FastAPI backend. The FastAPI backend is configured to allow requests from the React dev server (`http://localhost:5173`).
+## CORS Explanation
+CORS (Cross-Origin Resource Sharing) allows the React frontend to communicate with the FastAPI backend, which is running on a different port. This enables the frontend to send requests to the backend and receive data in response.
 
-## Step-by-Step Commands
-1. Install backend packages: `pip install -r requirements.txt`
-2. Start the backend: `uvicorn backend.app:app --reload --port 8000`
-3. Navigate to the frontend directory: `cd frontend`
-4. Install required packages: `npm install`
-5. Start the frontend: `npm run dev`
-6. Open a web browser and navigate to `http://localhost:5173` to view the interactive dashboards.
+## Running the Project
+To run the project, follow the step-by-step commands above. The backend will be available at `http://localhost:8000`, and the frontend will be available at `http://localhost:5173`. The React frontend will send requests to the FastAPI backend, which will process the requests and return data to the frontend. The frontend will then render the data to the user.

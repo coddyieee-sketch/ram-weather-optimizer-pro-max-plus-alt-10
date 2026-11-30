@@ -66,11 +66,11 @@ function App() {
         </section>
       </main>
       <footer className="footer">
-        <p>&copy; 2023 RAM Weather Optimizer Pro Max Plus Alt 10</p>
+        <p>&copy; 2024 RAM Weather Optimizer Pro Max Plus Alt 10</p>
         <button className="info-button" onClick={() => alert('Info button clicked!')}>
           <FiInfo />
         </button>
-        <button className="chart-button">
+        <button className="chart-button" onClick={() => alert('Chart button clicked!')}>
           <FiBarChart />
         </button>
       </footer>
